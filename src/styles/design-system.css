@@ -187,9 +187,11 @@ body {
 /* Main Content */
 .main-content {
   flex: 1;
-  margin-left: 280px;
+  padding-top: 50px;
+  margin-left: 70px;
+  margin-right: 70px;
+  margin-bottom: 50px;
   min-height: 100vh;
-  background-color: var(--bg-secondary);
 }
 
 .content-header {
@@ -335,60 +337,60 @@ body {
   font-size: var(--text-lg);
 }
 
+.copy-success {
+  color: green;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
 /* ===== FORMS ===== */
 .form-group {
-  margin-bottom: var(--space-lg);
+  margin-bottom: 1.25rem;
 }
 
 .form-label {
   display: block;
-  font-weight: var(--font-medium);
-  color: var(--text-primary);
-  margin-bottom: var(--space-sm);
-  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #34495e;
+  font-size: 0.95rem;
 }
 
 .form-input {
   width: 100%;
-  padding: var(--space-md);
-  border: 2px solid var(--border-light);
-  border-radius: var(--radius-md);
-  font-family: var(--font-family-primary);
-  font-size: var(--text-base);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  transition: all var(--transition-fast);
+  padding: 0.875rem 1rem;
+  border-radius: 12px;
+  border: 2px solid #e1e8ed;
+  box-sizing: border-box;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
 }
 
 .form-input:focus {
   outline: none;
-  border-color: var(--primary-blue);
-  box-shadow: 0 0 0 3px var(--shadow-light);
-  background-color: var(--bg-primary);
-}
-
-.form-input::placeholder {
-  color: var(--text-muted);
-}
-
-.form-textarea {
-  resize: vertical;
-  min-height: 100px;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
 .form-file-input {
   width: 100%;
-  padding: var(--space-md);
-  border: 2px dashed var(--border-medium);
-  border-radius: var(--radius-md);
-  background-color: var(--bg-secondary);
+  padding: 0.875rem 1rem;
+  border-radius: 12px;
+  border: 2px solid #e1e8ed;
+  box-sizing: border-box;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
   cursor: pointer;
-  transition: all var(--transition-fast);
 }
 
-.form-file-input:hover {
-  border-color: var(--primary-blue);
-  background-color: var(--bg-primary);
+.form-file-input:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
 /* ===== MODALS ===== */
@@ -442,24 +444,24 @@ body {
 /* ===== TOASTS ===== */
 .toast {
   position: fixed;
-  top: var(--space-xl);
-  right: var(--space-xl);
-  padding: var(--space-md) var(--space-lg);
-  border-radius: var(--radius-md);
-  color: var(--text-white);
-  font-weight: var(--font-medium);
-  box-shadow: 0 8px 25px var(--shadow-dark);
-  z-index: var(--z-toast);
-  animation: slideInRight var(--transition-normal);
+  top: 20px;
+  right: 20px;
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  z-index: 10000;
   backdrop-filter: blur(10px);
+  font-weight: 500;
 }
 
 .toast-success {
-  background: linear-gradient(135deg, var(--accent-green) 0%, #6b9a5a 100%);
+  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
 }
 
 .toast-error {
-  background: linear-gradient(135deg, var(--accent-red) 0%, #c49a9a 100%);
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
 }
 
 .toast-warning {
@@ -839,7 +841,9 @@ body {
   }
 
   .main-content {
-    margin-left: 0;
+    flex: 1;
+    margin-left: 20px;
+    margin-right: 20px;
   }
 
   .content-body {
@@ -871,8 +875,51 @@ body {
     padding: var(--space-md);
   }
 
+  .status-badge {
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    text-transform: uppercase;
+  }
+
+  .status-badge.active {
+    background-color: var(--accent-green);
+    color: var(--text-white);
+  }
+
+  .status-badge.pending {
+    background-color: var(--accent-orange);
+    color: var(--text-white);
+  }
+
+  .status-badge.rejected {
+    background-color: var(--accent-red);
+    color: var(--text-white);
+  }
+
   .btn {
     padding: var(--space-sm) var(--space-md);
     font-size: var(--text-sm);
+  }
+
+  .imageHelper {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    overflow: hidden;
+  }
+
+  .imageHelper img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    max-width: 100%;
+    width: auto\9;
+    height: auto;
+    -ms-transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
   }
 }

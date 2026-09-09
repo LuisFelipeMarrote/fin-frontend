@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../auth/useAuth";
 import { useNavigate } from "react-router-dom";
 
@@ -24,17 +24,17 @@ function Login() {
     }
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") {
-      fazerLogin();
+  useEffect(() => {
+    if (user) {
+      navigate("/pets");
     }
-  };
+  }, [user, navigate]);
 
   return (
     <div className="min-h-screen bg-secondary flex items-center justify-center p-md">
       <div className="card max-w-md w-full">
         <div className="card-header text-center">
-          <h1 className="text-3xl font-bold text-primary">Pet Manager</h1>
+          <h1 className="text-3xl font-bold text-primary">Anjos dos Gatos</h1>
           <p className="text-secondary mt-sm">
             Faça login para acessar sua conta
           </p>
@@ -48,7 +48,6 @@ function Login() {
               placeholder="Digite seu e-mail"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              onKeyPress={handleKeyPress}
               className="form-input"
               disabled={loading}
             />
@@ -61,7 +60,6 @@ function Login() {
               placeholder="Digite sua senha"
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
-              onKeyPress={handleKeyPress}
               className="form-input"
               disabled={loading}
             />
