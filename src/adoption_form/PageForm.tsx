@@ -33,7 +33,11 @@ const PageForm = ({ errorComponent }) => {
   }
 
   return (
-    <AdoptionFormModal prev_name={context.pet.name} age={context.pet.birth} />
+    <AdoptionFormModal
+      prev_name={context.pet.name}
+      age={context.pet.birth}
+      photo={context.pet.photo}
+    />
   );
 };
 
