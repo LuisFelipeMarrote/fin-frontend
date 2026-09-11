@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { type ItemPet } from "./ItemPetCard";
+import { type Image } from "../photo/Image";
+import PhotoManager from "../photo/PhotoManager";
 
 type Props = {
   visible: boolean;
   onClose: () => void;
   onCreate?: (data: Omit<ItemPet, "id">) => void;
   onUpdate?: (data: Omit<ItemPet, "id">, id: string) => void;
+  onDelete?: (id: string) => void;
   item: ItemPet | null;
 };
 
@@ -14,23 +17,27 @@ export default function PetFormModal({
   onClose,
   onCreate,
   onUpdate,
+  onDelete,
   item,
 }: Props) {
   const [draft, setDraft] = useState<Omit<ItemPet, "id">>({
     name: "",
     castrated: false,
-    health_issues: "",
     birth: undefined,
+    gender: "unknown",
+    photos: undefined,
+    adopt: undefined,
   });
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDraft(
       item ?? {
         name: "",
         castrated: false,
-        health_issues: "",
         birth: undefined,
+        gender: "unknown",
+        photos: undefined,
+        adopt: undefined,
       }
     );
   }, [item]);
@@ -38,14 +45,6 @@ export default function PetFormModal({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!draft) return;
-
-    console.log(`
-      name: ${draft.name},
-      castrated: ${draft.castrated},
-      health_issues: ${draft.health_issues},
-      birth: ${draft.birth}
-    `);
-
     if (item && onUpdate) {
       onUpdate(draft, item.id);
     } else if (onCreate) {
@@ -55,6 +54,14 @@ export default function PetFormModal({
     onClose();
   };
 
+  const handleDelete = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (item && onDelete) {
+      onDelete(item.id);
+    }
+    return;
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
     setDraft((prev) => ({
@@ -62,6 +69,13 @@ export default function PetFormModal({
       [name]: type === "checkbox" ? checked : value,
     }));
   };
+
+  function handleImagesChange(newImages: Image[]) {
+    setDraft((prev) => ({
+      ...prev,
+      photos: newImages,
+    }));
+  }
 
   if (!visible) return null;
 
@@ -101,18 +115,6 @@ export default function PetFormModal({
             </div>
 
             <div className="form-group">
-              <label className="form-label">Problemas de saúde</label>
-              <input
-                name="health_issues"
-                value={draft?.health_issues ?? ""}
-                onChange={handleChange}
-                required
-                className="form-input"
-                placeholder="Insira algum problema de saúde"
-              />
-            </div>
-
-            <div className="form-group">
               <label className="form-label">Data de nascimento</label>
               <input
                 name="birth"
@@ -127,19 +129,48 @@ export default function PetFormModal({
                 className="form-input"
               />
             </div>
+
+            <div className="form-group">
+              <label className="form-label">Gênero</label>
+              <select
+                name="gender"
+                value={draft?.gender ?? "unknown"}
+                // isso daqui é um select ao invés de input, por isso nao usa o handleChange
+                onChange={(e) =>
+                  setDraft((prev) => ({
+                    ...prev,
+                    gender: e.target.value,
+                  }))
+                }
+                required
+                className="form-input"
+              >
+                <option value="unknown">Desconhecido</option>
+                <option value="male">Macho</option>
+                <option value="female">Fêmea</option>
+              </select>
+            </div>
+
+            {
+              <PhotoManager
+                images={draft.photos ?? []}
+                onChange={handleImagesChange}
+              />
+            }
           </form>
         </div>
         <div className="modal-footer">
-          <button type="button" onClick={onClose} className="btn btn-secondary">
+          <button onClick={onClose} className="btn btn-secondary">
             Cancelar
           </button>
-          <button
-            type="submit"
-            onClick={handleSubmit}
-            className="btn btn-primary"
-          >
-            {item ? "Atualizar Pet" : "Adicionar Pet"}
+          <button onClick={handleSubmit} className="btn btn-primary">
+            {item ? "Atualizar" : "Adicionar"}
           </button>
+          {item ? (
+            <button onClick={handleDelete} className="btn btn-danger">
+              Deletar
+            </button>
+          ) : null}
         </div>
       </div>
     </div>

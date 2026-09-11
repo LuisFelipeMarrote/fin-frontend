@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { type ItemPet } from "./ItemPetCard";
 import { PetService } from "./petService";
+import { PhotoService } from "../photo/photoService";
+import type { Image } from "../photo/Image";
 
 export type ToastMessage = {
   message: string;
@@ -23,7 +25,6 @@ export function usePetModal() {
 
   const closeModal = () => {
     setIsModalOpen(false);
-    setEditingItem(null);
   };
 
   return {
@@ -31,6 +32,28 @@ export function usePetModal() {
     editingItem,
     openCreateModal,
     openUpdateModal,
+    closeModal,
+  };
+}
+
+export function useAdoptionModal() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [link, setLink] = useState<string | null>(null);
+
+  const openModal = (link: string) => {
+    setIsModalOpen(true);
+    setLink(link);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setLink(null);
+  };
+
+  return {
+    isModalOpen,
+    link,
+    openModal,
     closeModal,
   };
 }
@@ -45,8 +68,8 @@ export function usePetOperations() {
 
   const handleCreatePet = async (data: Omit<ItemPet, "id">) => {
     try {
-      await PetService.createPet(data);
-
+      const newPet = await PetService.createPet(data);
+      await handlePhotoPet(newPet.id, data.photos);
       showToast("Pet criado com sucesso!", "success");
       return true;
     } catch (error) {
@@ -58,7 +81,7 @@ export function usePetOperations() {
   const handleUpdatePet = async (data: Omit<ItemPet, "id">, id: string) => {
     try {
       await PetService.updatePet(data, id);
-
+      await handlePhotoPet(id, data.photos);
       showToast("Pet atualizado com sucesso!", "success");
       return true;
     } catch (error) {
@@ -79,10 +102,37 @@ export function usePetOperations() {
     }
   };
 
+  const handleAdoptionPet = async (id: string): Promise<string | null> => {
+    try {
+      const token = await PetService.generateAdoptionForm(id);
+
+      return token;
+    } catch (error) {
+      showToast("Erro ao criar o formulario de adoção do pet", "error");
+      return null;
+    }
+  };
+
+  const handlePhotoPet = async (
+    pet_id: string,
+    photos: Image[]
+  ): Promise<void> => {
+    for (const photo of photos) {
+      if (photo.isNew) {
+        await PhotoService.save(pet_id, "pet", photo.file!);
+        // res returns an id and url, I can add to the images later, but not now.
+      }
+      if (photo.toDelete) {
+        await PhotoService.delete(photo.id);
+      }
+    }
+  };
+
   return {
     toast,
     handleCreatePet,
     handleUpdatePet,
     handleDeletePet,
+    handleAdoptionPet,
   };
 }

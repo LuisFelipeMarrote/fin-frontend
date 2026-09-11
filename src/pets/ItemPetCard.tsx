@@ -1,47 +1,88 @@
+import type { Image } from "../photo/Image";
+
 export type ItemPet = {
   id: string;
   name: string;
+  gender: string;
   castrated: boolean;
-  health_issues?: string;
   birth?: Date;
-  photos?: string[];
+  photos?: Image[];
+  adopt?: {
+    id: string;
+    check: boolean;
+    agreement: boolean;
+  };
 };
 
 type Props = {
   item: ItemPet;
-  onDelete: (id: string) => void;
+  onAdoption: (id: string) => void;
   onUpdate: (item: ItemPet) => void;
 };
 
-export default function ItemPetCard({ item, onDelete, onUpdate }: Props) {
+function PetGenderMapper(gender: string) {
+  switch (gender) {
+    case "male":
+      return "Macho";
+    case "female":
+      return "Fêmea";
+    case "unknown":
+      return "Desconhecido";
+    default:
+      return "Desconhecido";
+  }
+}
+
+export default function ItemPetCard({ item, onAdoption, onUpdate }: Props) {
+  const isAdopted = Boolean(item.adopt);
+  const isCastrated = item.castrated;
+
   return (
-    <div className="card">
-      <div className="card-body">
-        <div className="mb-lg">
-          <h3 className="text-xl font-semibold text-primary mb-sm">
-            {item.name}
-          </h3>
-        </div>
+    <div className="pet-card">
+      <div className="pet-status-corner" aria-label="Status do pet">
+        <span
+          className={`pet-status-marker pet-status-adopted ${
+            isAdopted ? "is-active" : "is-inactive"
+          }`}
+          title={isAdopted ? "Adotado" : "Nao adotado"}
+          aria-label={isAdopted ? "Adotado" : "Nao adotado"}
+        />
+        <span
+          className={`pet-status-marker pet-status-castrated ${
+            isCastrated ? "is-active" : "is-inactive"
+          }`}
+          title={isCastrated ? "Castrado" : "Nao castrado"}
+          aria-label={isCastrated ? "Castrado" : "Nao castrado"}
+        />
+      </div>
 
-        <img
-          src={item.photos ? item.photos[0] : "anjos_dos_gatos_logo.jpg"}
-        ></img>
+      <div>
+        <h3>{item.name}</h3>
+        <p>Gênero: {PetGenderMapper(item.gender)}</p>
+      </div>
 
-        <div className="flex gap-sm">
+      <img
+        className="pet-image"
+        loading="lazy"
+        src={item.photos ? item.photos[0].url : "anjos_dos_gatos_logo.jpg"}
+        alt={`Foto de ${item.name}`}
+      />
+
+      <div className="pet-actions">
+        <button
+          className="btn btn-secondary"
+          onClick={() => onUpdate(item)}
+        >
+          Editar
+        </button>
+        {!isAdopted ? (
           <button
-            className="btn btn-danger btn-sm flex-1"
-            onClick={() => onDelete(item.id)}
+            className="btn btn-primary"
+            onClick={() => onAdoption(item.id)}
           >
-            🗑️ Deletar
+            Adotar
           </button>
-
-          <button
-            className="btn btn-secondary btn-sm flex-1"
-            onClick={() => onUpdate(item)}
-          >
-            ✏️ Editar
-          </button>
-        </div>
+        ) : null}
       </div>
     </div>
   );

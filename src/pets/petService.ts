@@ -2,6 +2,62 @@ import { api } from "../api/baseApi";
 import { type ItemPet } from "./ItemPetCard";
 
 export class PetService {
+  static async createPet(
+    petData: Omit<ItemPet, "id" | "adopt">
+  ): Promise<ItemPet> {
+    // throw new Error("Not implemented yet");
+    try {
+      const res = await api.post(`/pets`, { ...petData });
+
+      if (res.status !== 200) {
+        throw new Error("Failed to register new pet.");
+      }
+
+      const registeredPet: Omit<ItemPet, "adopt"> = await res.data;
+
+      return {
+        id: registeredPet.id,
+        name: registeredPet.name,
+        gender: registeredPet.gender,
+        castrated: registeredPet.castrated,
+        birth: registeredPet.birth,
+      };
+    } catch (error) {
+      console.error("Error creating cat:", error);
+      throw error;
+    }
+  }
+
+  static async addPetPhoto(id: string, buffer: any): Promise<void> {
+    try {
+      const res = await api.post(`/photos`, {
+        image: buffer,
+        resource: "pet",
+        resource_id: id,
+      });
+
+      if (res.status !== 201) {
+        throw new Error("Failed to upload pet photo");
+      }
+    } catch (error) {
+      console.error("Error uploading pet photo:", error);
+      throw error;
+    }
+  }
+
+  static async deletePetPhoto(id: string): Promise<void> {
+    try {
+      const res = await api.delete(`/photo/${id}`);
+
+      if (res.status !== 204) {
+        throw new Error("Failed to delete pet photo");
+      }
+    } catch (error) {
+      console.error("Error deleting pet photo:", error);
+      throw error;
+    }
+  }
+
   static async getAllPets(
     page: number,
     pageSize: number
@@ -18,10 +74,11 @@ export class PetService {
         items: data.data.map((pet: any) => ({
           id: pet.id,
           name: pet.name,
+          gender: pet.gender,
           castrated: pet.castrated,
-          health_issues: pet.health_issues,
           birth: pet.birth,
           photos: pet.photos,
+          adopt: pet.adopt,
         })),
         meta: data.meta,
       };
@@ -49,10 +106,11 @@ export class PetService {
         items: data.data.map((pet: any) => ({
           id: pet.id,
           name: pet.name,
+          gender: pet.gender,
           castrated: pet.castrated,
-          health_issues: pet.health_issues,
           birth: pet.birth,
           photos: pet.photos,
+          adopt: pet.adopt,
         })),
         meta: data.meta,
       };
@@ -87,10 +145,11 @@ export class PetService {
         items: data.data.map((pet: any) => ({
           id: pet.id,
           name: pet.name,
+          gender: pet.gender,
           castrated: pet.castrated,
-          health_issues: pet.health_issues,
           birth: pet.birth,
           photos: pet.photos,
+          adopt: pet.adopt,
         })),
         meta: data.meta,
       };
@@ -100,35 +159,19 @@ export class PetService {
     }
   }
 
-  static async createPet(petData: Omit<ItemPet, "id">): Promise<ItemPet> {
-    throw new Error("Not implemented yet");
-    // try {
-    //   const res = await fetch(API_BASE_URL, {
-    //     method: "POST",
-    //     credentials: "include",
-    //     headers: {
-    //       "Content-Type": "application/json",
-    //     },
-    //     body: JSON.stringify(catData),
-    //   });
+  static async generateAdoptionForm(id: string): Promise<string> {
+    try {
+      const res = await api.post(`/adoption-form-requests`, { pet_id: id });
 
-    //   if (!res.ok) {
-    //     const errMsg = await res.text();
-    //     throw new Error(errMsg || "Failed to create cat");
-    //   }
-
-    //   const createdCat = await res.json();
-    //   return {
-    //     id: pet.id
-    //     name: pet.name
-    //     castrated: pet.castrated
-    //     health_issues: pet.health_issues
-    //     birth: pet.birth
-    //   };
-    // } catch (error) {
-    //   console.error("Error creating cat:", error);
-    //   throw error;
-    // }
+      if (res.status !== 200) {
+        throw new Error("Failed to generate pet adoption form");
+      }
+      const token = await res.data;
+      return token;
+    } catch (error) {
+      console.error("Error updating cat:", error);
+      throw error;
+    }
   }
 
   static async updatePet(
@@ -139,11 +182,11 @@ export class PetService {
       const res = await api.put(`/pets/${id}`, { ...petData, id });
 
       if (res.status !== 200) {
-        const errMsg = await res.text();
+        const errMsg = await res.statusText;
         throw new Error(errMsg || "Failed to update pet");
       }
     } catch (error) {
-      console.error("Error updating cat:", error);
+      console.error("Error updating pet:", error);
       throw error;
     }
   }
