@@ -25,7 +25,7 @@ const PageForm = ({ errorComponent }) => {
   }, [loadStatus]);
 
   if (status === null) {
-    return <div>Loading...</div>;
+    return <div className="public-state"><div className="card public-state-card">Carregando...</div></div>;
   }
 
   if (status !== "ACTIVE") {

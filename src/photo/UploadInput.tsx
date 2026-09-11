@@ -18,7 +18,7 @@ function UploadInput({ onUpload }: Props) {
     onUpload(newImage);
   }
 
-  return <input type="file" onChange={handleUpload} />;
+  return <input className="form-file-input" type="file" onChange={handleUpload} />;
 }
 
 export default UploadInput;

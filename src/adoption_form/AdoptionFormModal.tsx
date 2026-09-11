@@ -31,41 +31,42 @@ function AdoptionFormModal(props: {
   };
 
   return (
-    <div className="form-container">
-      <div className="pet-info">
+    <div className="adoption-form-page">
+      <div className="adoption-form-container">
+      <div className="adoption-form-pet">
         <h3>Informações do Pet</h3>
-        <div className="imageSmall">
+        <div className="adoption-form-image">
           {props.photo ? (
             <img loading="lazy" src={props.photo.url} />
           ) : (
             "Sem foto"
           )}
         </div>
-        <div className="pet-details">
-          <div className="pet-detail">
+        <div className="adoption-form-details">
+          <div className="adoption-form-detail">
             <span>Nome</span>
             <strong>{props.prev_name}</strong>
           </div>
 
-          <div className="pet-detail">
+          <div className="adoption-form-detail">
             <span>Idade</span>
             <strong>{props.age}</strong>
           </div>
         </div>
       </div>
-      <div className="form">
+      <div className="adoption-form-card">
         <img
           loading="lazy"
-          className="logo"
+          className="adoption-form-logo"
           src="/anjos_dos_gatos_logo.jpg"
           alt="Anjos dos Gatos"
         />
 
-        <h2 className="modal-title">Termo de Adoção Responsável</h2>
+        <h2 className="adoption-form-title">Termo de Adoção Responsável</h2>
 
         <form onSubmit={handleSubmit}>
-          <div className="form-section">
-            <h3 className="form-section-title">Dados do adotante</h3>
+          <div className="adoption-form-section">
+            <h3 className="adoption-form-section-title">Dados do adotante</h3>
 
             <div className="form-group">
               <label htmlFor="name">Nome</label>
@@ -145,8 +146,8 @@ function AdoptionFormModal(props: {
             </div>
           </div>
 
-          <div className="form-section">
-            <h3 className="form-section-title">Informações da adoção</h3>
+          <div className="adoption-form-section">
+            <h3 className="adoption-form-section-title">Informações da adoção</h3>
 
             <div className="form-group">
               <label htmlFor="definitiveName">
@@ -162,12 +163,13 @@ function AdoptionFormModal(props: {
             </div>
           </div>
 
-          <div className="form-actions">
-            <button type="submit" className="btn-form-adoption">
+          <div className="adoption-form-actions">
+            <button type="submit" className="btn btn-primary btn-lg">
               Enviar
             </button>
           </div>
         </form>
+      </div>
       </div>
     </div>
   );

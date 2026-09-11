@@ -29,14 +29,14 @@ export default function FormScreen() {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-xl">
+      <div className="page-header">
         <div>
-          <h2 className="text-2xl font-bold text-primary mb-sm">
+          <h1 className="page-title">
             Formulários de Adoção Pendentes
-          </h2>
-          <p className="text-secondary">
+          </h1>
+          <p className="page-description">
             Cheque as informações do adotantes e dos pets. Caso tudo esteja
-            certo, clique em prosseguir ou caso contrário, clique em negar.
+            certo, clique em aceitar ou caso contrário, clique em rejeitar.
           </p>
         </div>
       </div>

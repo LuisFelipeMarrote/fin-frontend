@@ -12,7 +12,6 @@ export class PhotoService {
       formData.append("resource_id", resource_id);
       formData.append("resource", resource);
 
-      console.log(formData);
       const res = await api.post(`/photos`, formData);
 
       if (res.status !== 200) {

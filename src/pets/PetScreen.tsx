@@ -88,7 +88,7 @@ export default function PetScreen() {
         setItems(response.items);
         setMeta(response.meta);
       } catch (err) {
-        console.log(err);
+        console.error("Error loading pets:", err);
       }
     },
     [activeFilter, meta.pageSize]
@@ -106,10 +106,12 @@ export default function PetScreen() {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-xl">
+      <div className="page-header">
         <div>
-          <h2 className="text-2xl font-bold text-primary mb-sm">Meus Pets</h2>
-          <p className="text-secondary">Gerencie informações dos seus pets</p>
+          <h1 className="page-title">Pets</h1>
+          <p className="page-description">
+            Gerencie informações dos seus pets.
+          </p>
         </div>
         <button className="btn btn-primary" onClick={openCreatePetModal}>
           <span className="mr-sm">➕</span>

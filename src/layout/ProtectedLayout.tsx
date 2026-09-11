@@ -3,7 +3,7 @@ import Sidebar from "../components/sidebar/Sidebar";
 
 const ProtectedLayout = () => {
   return (
-    <div>
+    <div className="app-layout">
       <Sidebar />
       <main className="main-content">
         <Outlet />

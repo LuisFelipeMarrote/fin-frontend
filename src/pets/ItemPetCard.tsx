@@ -70,14 +70,14 @@ export default function ItemPetCard({ item, onAdoption, onUpdate }: Props) {
 
       <div className="pet-actions">
         <button
-          className="pet-button update-button"
+          className="btn btn-secondary"
           onClick={() => onUpdate(item)}
         >
           Editar
         </button>
         {!isAdopted ? (
           <button
-            className="pet-button delete-button"
+            className="btn btn-primary"
             onClick={() => onAdoption(item.id)}
           >
             Adotar

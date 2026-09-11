@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import styles from "./Sidebar.module.css";
 
 const Sidebar = () => {
@@ -21,14 +21,26 @@ const Sidebar = () => {
         <div className={styles["sidebar-header"]}>Menu</div>
         <ul className={styles["sidebar-links"]}>
           <li>
-            <Link to="/pets" onClick={toggleSidebar}>
+            <NavLink
+              to="/pets"
+              onClick={toggleSidebar}
+              className={({ isActive }) =>
+                isActive ? styles.active : undefined
+              }
+            >
               Pets
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link to="/form-responses" onClick={toggleSidebar}>
+            <NavLink
+              to="/form-responses"
+              onClick={toggleSidebar}
+              className={({ isActive }) =>
+                isActive ? styles.active : undefined
+              }
+            >
               Formulários respondidos
-            </Link>
+            </NavLink>
           </li>
         </ul>
       </div>

@@ -31,8 +31,8 @@ function Login() {
   }, [user, navigate]);
 
   return (
-    <div className="min-h-screen bg-secondary flex items-center justify-center p-md">
-      <div className="card max-w-md w-full">
+    <div className="auth-shell">
+      <div className="card auth-card">
         <div className="card-header text-center">
           <h1 className="text-3xl font-bold text-primary">Anjos dos Gatos</h1>
           <p className="text-secondary mt-sm">
@@ -66,8 +66,8 @@ function Login() {
           </div>
 
           {mensagem && (
-            <div className="mt-md p-md bg-red-50 border border-red-200 rounded-lg">
-              <p className="text-red-600 text-sm">{mensagem}</p>
+            <div className="alert mt-lg">
+              <p className="text-sm">{mensagem}</p>
             </div>
           )}
 

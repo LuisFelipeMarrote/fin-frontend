@@ -46,7 +46,6 @@ export default function PetFormModal({
     e.preventDefault();
     if (!draft) return;
     if (item && onUpdate) {
-      console.log("draft: ", draft);
       onUpdate(draft, item.id);
     } else if (onCreate) {
       onCreate(draft);
@@ -161,14 +160,14 @@ export default function PetFormModal({
           </form>
         </div>
         <div className="modal-footer">
-          <button onClick={onClose} className="pet-button cancel-button">
+          <button onClick={onClose} className="btn btn-secondary">
             Cancelar
           </button>
-          <button onClick={handleSubmit} className="pet-button update-button">
+          <button onClick={handleSubmit} className="btn btn-primary">
             {item ? "Atualizar" : "Adicionar"}
           </button>
           {item ? (
-            <button onClick={handleDelete} className="pet-button delete-button">
+            <button onClick={handleDelete} className="btn btn-danger">
               Deletar
             </button>
           ) : null}

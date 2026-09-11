@@ -33,6 +33,17 @@ and use `.module.css` only when importing scoped class names. Import types with
 `type` when appropriate. Run `npm run lint` before submitting; ESLint enforces
 React Hooks rules, React Refresh compatibility, and TypeScript recommendations.
 
+## UI Design System
+
+Use `src/styles/design-system.css` for shared colors, spacing, typography,
+buttons, forms, cards, modals, feedback, and layout primitives. The interface
+uses a warm nonprofit palette; prefer semantic classes such as `btn-primary`,
+`btn-danger`, and `card` over new hard-coded colors, gradients, or shadows.
+Scope feature styling with a feature-prefixed class or CSS Module—do not style
+global selectors such as `body`, `.form-group`, or `.modal-title` from a feature
+stylesheet. Keep desktop navigation usable as a persistent sidebar and retain
+the mobile drawer behavior below the shared responsive breakpoint.
+
 ## Testing Guidelines
 
 No test framework or coverage target is currently configured. For every change,

@@ -16,14 +16,16 @@ function ImageList({ images, onDelete }: Props) {
 
   return (
     <div>
-      <div style={{ display: "flex", gap: 10 }}>
+      <div className="photo-list">
         {images.map((img) => {
           if (img.toDelete == true) return;
 
           return (
-            <div key={img.id}>
-              <img src={img.url} width={120} />
-              <button onClick={() => handleDelete(img.id)}>Delete</button>
+            <div className="photo-item" key={img.id}>
+              <img className="photo-preview" src={img.url} alt="Foto do pet" />
+              <button className="btn btn-secondary photo-delete" onClick={() => handleDelete(img.id)}>
+                Excluir
+              </button>
             </div>
           );
         })}
