@@ -53,6 +53,10 @@ jobs:
 
           ssh-keyscan -H "${{ secrets.EC2_HOST }}" >> ~/.ssh/known_hosts
 
+      - name: Validate SSH key
+        run: |
+          ssh-keygen -y -f ~/.ssh/ec2_key > /dev/null
+  
       # UPLOAD TO A HELPER FOLDER SO THERE IS NO DOWN TIME IN THE APPLICATION.
       - name: Upload frontend
         run: |
